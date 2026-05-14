@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Express-LLS x El Camello</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary: #2563eb; /* Clean Tech Blue */
+            --dark: #1e293b;
+            --light: #f8fafc;
+            --accent: #f59e0b; /* "Camello" Orange/Amber */
+        }
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: var(--light);
+            color: var(--dark);
+            display: flex;
+            justify-content: center;
+            padding: 20px;
+        }
+        .survey-card {
+            background: white;
+            padding: 30px;
+            border-radius: 16px;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.05);
+            max-width: 400px;
+            width: 100%;
+        }
+        .logos {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 25px;
+        }
+        .logos img { height: 40px; }
+        h1 { font-size: 1.5rem; margin-bottom: 10px; color: #993300; }
+        p { font-size: 0.9rem; margin-bottom: 20px; color: #64748b; }
+        
+        .question { margin-bottom: 20px; }
+        .label { font-weight: 700; display: block; margin-bottom: 10px; }
+        
+        /* Custom Radio Buttons */
+        .options-group { display: flex; flex-direction: column; gap: 10px; }
+        .option-item {
+            border: 2px solid #e2e8f0;
+            padding: 12px;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: all 0.2s;
+            display: flex;
+            align-items: center;
+        }
+        .option-item:hover { border-color: var(--primary); background: #eff6ff; }
+        input[type="checkbox"] { margin-right: 15px; transform: scale(1.2); }
+        
+        .input-text {
+            width: 100%;
+            padding: 12px;
+            border: 2px solid #e2e8f0;
+            border-radius: 8px;
+            box-sizing: border-box;
+        }
+        
+        button {
+            width: 100%;
+            background: var(--primary);
+            color: white;
+            border: none;
+            padding: 15px;
+            border-radius: 8px;
+            font-weight: 700;
+            font-size: 1rem;
+            cursor: pointer;
+            margin-top: 20px;
+        }
+        button:hover { background: #1d4ed8; }
+    </style>
+</head>
+<body>
+
+<div class="survey-card">
+    <div class="logos">
+        <!-- Replace with your actual hosted logo URLs -->
+        <img id="centerLogo" src="https://drive.google.com/thumbnail?id=1nS1zsH0p3WGfftQYxlMi3MxjCt4onvuA&sz=w600" alt="Logo">
+
+    </div>
+
+    <h1>¿Deseas mejorar tu inglés?</h1>
+    <p>En alianza con Express-LLS, queremos transformar nuestro espacio en un hub internacional. ¡Ayúdanos a diseñar la experiencia perfecta para ti!</p>
+
+
+<!-- REPLACE YOUR-FORM-ID with the ID from Formspree -->
+    <form action="https://formspree.io/f/mwvyjayz" method="POST">
+        
+        <!-- Question 1: Motivation -->
+        <div class="question">
+            <span class="label">1. ¿Cuál es tu meta con el inglés?</span>
+            <div class="options-group">
+                <label class="option-item">
+                    <input type="checkbox" name="motivation" value="Business" > Negocios / Trabajo Remoto
+                </label>
+                <label class="option-item">
+                    <input type="checkbox" name="motivation" value="Travel"> Viajes y Cultura
+                </label>
+                <label class="option-item">
+                    <input type="checkbox" name="motivation" value="Exams"> Exámenes (IELTS/TOEFL)
+                </label>
+            </div>
+        </div>
+
+        <!-- Question 2: Format -->
+        <div class="question">
+            <span class="label">2. ¿Qué formato prefieres?</span>
+            <div class="options-group">
+                <label class="option-item">
+                    <input type="checkbox" name="format" value="Club" > Club de Conversación (Social)
+                </label>
+                <label class="option-item">
+                    <input type="checkbox" name="format" value="Course"> Cursos Intensivos Profesionales
+                </label>
+                <label class="option-item">
+                    <input type="checkbox" name="format" value="Mentorship"> Mentorías 1-a-1
+                </label>
+            </div>
+        </div>
+
+        <!-- Question 3: Schedule -->
+        <div class="question">
+            <span class="label">3. ¿Tu horario ideal en El Camello?</span>
+            <div class="options-group">
+                <label class="option-item">
+                    <input type="checkbox" name="schedule" value="Morning" > Morning Coffee (7:00 AM)
+                </label>
+                <label class="option-item">
+                    <input type="checkbox" name="schedule" value="Lunch time" > Lunch time (12-1:30 PM)
+                </label>
+                <label class="option-item">
+                    <input type="checkbox" name="schedule" value="Evening"> After Office (6:00 PM)
+                </label>
+                <label class="option-item">
+                    <input type="checkbox" name="schedule" value="Saturday"> Sábados en la mañana
+                </label>
+            </div>
+        </div>
+
+
+        <div class="question">
+            <span class="label">WhatsApp (Opcional)</span>
+            <input type="text" name="contact" class="input-text" placeholder="Ej: 300 123 4567">
+        </div>
+
+        <button type="submit">Enviar</button>
+    </form>
+</div>
+
+</body>
+</html>
